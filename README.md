@@ -30,7 +30,7 @@ Link previews (WhatsApp, Instagram, Facebook) are read without running JavaScrip
 
 - `<title>` and `og:title`
 - `description` and `og:description`
-- `og:image` (the preview picture is `images/og.jpg`, 1200×630)
+- `og:image` and `og:url` (full URLs; the preview picture is `images/og.jpg`, 1200×630)
 
 ## Run locally
 
@@ -44,10 +44,8 @@ Then open http://localhost:4321.
 
 Drag this folder onto https://app.netlify.com/drop, or connect the folder's Git repo to Netlify, Vercel, or GitHub Pages. No build command is needed; the publish directory is the folder root.
 
-After the first deploy:
+The site is live at https://sanket-saloni-wedding-invitation.netlify.app. Netlify redeploys automatically on every push to `main`.
 
-1. In `index.html`, change `og:image` from `images/og.jpg` to the full URL, for example `https://your-site.netlify.app/images/og.jpg`. WhatsApp needs the full URL to show the picture.
-2. Add `<meta property="og:url" content="https://your-site.netlify.app/" />` next to it.
-3. Redeploy, then paste the link into a WhatsApp chat to check the preview.
+If the site address ever changes, update `og:url` and `og:image` in `index.html`; WhatsApp needs full URLs to show the preview picture. Keep `images/og.jpg` under 300 KB, or WhatsApp may skip it.
 
 Whenever you change `style.css`, `script.js`, or `config.js`, bump its `?v=` number in `index.html` so returning guests get the new version.
