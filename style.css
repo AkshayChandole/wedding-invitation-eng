@@ -326,12 +326,31 @@ main { position: relative; z-index: 4; }
 
 /* Toast */
 .toast {
-  position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 20px); z-index: 120;
+  position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); z-index: 120;
   width: max-content; max-width: min(90vw, 420px); text-align: center; line-height: 1.4;
   background: var(--green); color: #f6ecd3; padding: 12px 20px; border-radius: 18px; font-size: 14px;
   opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; user-select: text; -webkit-user-select: text; }
+
+/* Music toggle */
+.music-btn {
+  position: fixed; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 110;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--green); border: 1.5px solid var(--gold-light);
+  box-shadow: 0 6px 14px rgba(36, 87, 74, .3);
+  display: grid; place-items: center; color: #f6ecd3;
+  animation: fadeIn .6s ease both;
+}
+.music-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.music-btn svg path:first-child { fill: currentColor; stroke: none; }
+.music-btn .icon-off { display: none; }
+.music-btn.muted .icon-on { display: none; }
+.music-btn.muted .icon-off { display: block; }
+.music-btn:not(.muted) .wave { animation: wave 1.6s ease-in-out infinite; }
+.music-btn .w2 { animation-delay: .25s !important; }
+@keyframes wave { 50% { opacity: .35; } }
+@keyframes fadeIn { from { opacity: 0; transform: scale(.8); } }
 
 /* Wider screens: events sit two per row instead of one long column */
 @media (min-width: 900px) {

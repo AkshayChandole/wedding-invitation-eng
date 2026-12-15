@@ -41,6 +41,61 @@
   img.src = W.coupleImage || "images/couple-placeholder.svg";
   img.alt = values.couple;
 
+  /* ───────── Background music ───────── */
+  // Browsers only allow sound after a tap, so it starts from the envelope tap.
+  const music = (() => {
+    const btn = $("#musicBtn");
+    if (!W.music) return { start() {}, preload() {} };
+    const audio = new Audio();
+    audio.src = W.music;
+    audio.loop = true;
+    audio.preload = "none";
+    const VOLUME = 0.8;
+    let mutedByGuest = false, fadeTimer = null;
+
+    const fadeTo = (target, ms, done) => {
+      clearInterval(fadeTimer);
+      const from = audio.volume, steps = 20;
+      let i = 0;
+      fadeTimer = setInterval(() => {
+        i++;
+        audio.volume = Math.min(1, Math.max(0, from + (target - from) * (i / steps)));
+        if (i >= steps) { clearInterval(fadeTimer); done && done(); }
+      }, ms / steps);
+    };
+    const setUi = (on) => {
+      btn.classList.toggle("muted", !on);
+      btn.setAttribute("aria-pressed", String(!on));
+      btn.setAttribute("aria-label", on ? "Mute music" : "Play music");
+    };
+    const play = () => {
+      audio.volume = 0;
+      // play() must run inside the tap handler, so call it before any await.
+      return audio.play().then(() => { setUi(true); fadeTo(VOLUME, 2500); }).catch(() => setUi(false));
+    };
+
+    btn.addEventListener("click", () => {
+      if (audio.paused) { mutedByGuest = false; play(); }
+      else { mutedByGuest = true; setUi(false); fadeTo(0, 400, () => audio.pause()); }
+    });
+
+    // Pause when the guest switches to another app or tab; resume when they return.
+    let wasPlaying = false;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { wasPlaying = !audio.paused; audio.pause(); }
+      else if (wasPlaying && !mutedByGuest) audio.play().catch(() => {});
+    });
+
+    return {
+      // Start buffering once the page is ready, so the song begins right away on tap.
+      preload() { audio.preload = "auto"; audio.load(); },
+      start() {
+        btn.hidden = false;
+        if (!mutedByGuest) play();
+      },
+    };
+  })();
+
   /* ───────── Envelope intro ───────── */
   // Timeline (same as the reference): flap flips and seal fades 0–1s, glow from 0.5s,
   // card rises at 0.9s, zoom into the card from 1.5s, overlay fades from 2.4s,
@@ -54,7 +109,7 @@
   Promise.race([
     Promise.all([document.fonts.ready, img.decode().catch(() => 0), pageLoaded, wait(1800)]),
     wait(7000),
-  ]).then(() => { ready = true; intro.classList.add("ready"); });
+  ]).then(() => { ready = true; intro.classList.add("ready"); music.preload(); });
 
   intro.addEventListener("pointermove", (e) => {
     intro.style.setProperty("--mx", ((e.clientX / innerWidth - 0.5) * 2).toFixed(3));
@@ -64,6 +119,7 @@
     if (!ready || opened) return;
     opened = true;
     intro.classList.add("open");
+    music.start();
     setTimeout(() => { startPetals(); playInvitation(); revealVisible(); }, 2600);
     setTimeout(() => {
       document.body.classList.remove("locked");

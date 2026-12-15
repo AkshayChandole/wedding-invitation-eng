@@ -42,4 +42,8 @@ window.WEDDING = {
 
   // Signature at the bottom of the page.
   familyName: "the Papat and Sambherao families",
+
+  // Background music. Starts when the envelope is tapped and loops.
+  // Leave empty ("") for no music.
+  music: "audio/song.m4a",
 };
