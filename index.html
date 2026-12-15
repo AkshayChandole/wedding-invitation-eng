@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!--
+    Link preview (WhatsApp, Instagram, Facebook). These are read without running
+    JavaScript, so keep them in sync with config.js by hand.
+    After deploying, replace "images/og.jpg" with the full URL, for example
+    https://your-site.netlify.app/images/og.jpg, and set og:url to the site URL.
+  -->
+  <title>Sanket &amp; Saloni – Wedding invitation</title>
+  <meta name="description" content="Join us for the wedding of Sanket &amp; Saloni on Sunday, 24 January 2027 at Kalyan Celebrations, Chhatrapati Sambhajinagar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sanket &amp; Saloni – Wedding invitation" />
+  <meta property="og:description" content="Sunday, 24 January 2027 · Kalyan Celebrations, Chhatrapati Sambhajinagar. We can’t wait to celebrate with you!" />
+  <meta property="og:image" content="images/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Watercolor portrait of Sanket and Saloni" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#f7f4ee" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="preload" href="images/sanket-saloni.webp" as="image" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=6" />
+</head>
+<body class="locked">
+
+  <!-- ───────── Reusable SVG symbols ───────── -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="emblem" viewBox="0 0 120 120">
+        <rect x="24" y="24" width="72" height="72" transform="rotate(45 60 60)" fill="none" stroke="#b8893b" stroke-width="2"/>
+        <rect x="30" y="30" width="60" height="60" fill="#fbf8f1" stroke="#b8893b" stroke-width="2"/>
+        <circle cx="60" cy="60" r="22" fill="none" stroke="#24574a" stroke-width="1.5"/>
+        <text x="60" y="71" text-anchor="middle" font-size="30" fill="#b8893b" font-family="serif">ॐ</text>
+      </symbol>
+
+      <symbol id="flower" viewBox="0 0 40 40">
+        <g fill="#fffdf8" stroke="#e6dccb" stroke-width=".8">
+          <ellipse cx="20" cy="9" rx="5" ry="9"/>
+          <ellipse cx="20" cy="9" rx="5" ry="9" transform="rotate(72 20 20)"/>
+          <ellipse cx="20" cy="9" rx="5" ry="9" transform="rotate(144 20 20)"/>
+          <ellipse cx="20" cy="9" rx="5" ry="9" transform="rotate(216 20 20)"/>
+          <ellipse cx="20" cy="9" rx="5" ry="9" transform="rotate(288 20 20)"/>
+        </g>
+        <circle cx="20" cy="20" r="4" fill="#d9a441"/>
+      </symbol>
+
+      <symbol id="rose" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="17" fill="#e9c9c6" stroke="#fff" stroke-width="2"/>
+        <circle cx="20" cy="20" r="11" fill="#d4a3a1" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="5" fill="#c48683"/>
+      </symbol>
+
+      <symbol id="corner" viewBox="0 0 200 140">
+        <path d="M0 120 Q60 110 110 80 T200 40" fill="none" stroke="#6f8f7f" stroke-width="2"/>
+        <path d="M40 112 q10 -16 26 -14 q-8 14 -26 14z M120 72 q8 -18 26 -18 q-6 16 -26 18z" fill="#8fae9b"/>
+        <use href="#rose" x="10" y="78" width="36" height="36"/>
+        <use href="#flower" x="52" y="60" width="30" height="30"/>
+        <use href="#flower" x="0" y="34" width="26" height="26"/>
+        <use href="#rose" x="140" y="22" width="30" height="30"/>
+        <use href="#flower" x="98" y="88" width="22" height="22"/>
+      </symbol>
+
+      <symbol id="lantern" viewBox="0 0 40 90">
+        <line x1="20" y1="0" x2="20" y2="22" stroke="#b8893b" stroke-width="1.5"/>
+        <path d="M12 22 h16 l-2 6 h-12z" fill="#b8893b"/>
+        <path d="M12 28 h16 q4 16 0 34 h-16 q-4 -18 0 -34z" fill="#f6dfa4" stroke="#b8893b" stroke-width="1.5"/>
+        <line x1="20" y1="28" x2="20" y2="62" stroke="#b8893b" stroke-width="1" opacity=".6"/>
+        <path d="M12 62 h16 l-3 6 h-10z" fill="#b8893b"/>
+        <path d="M18 68 h4 v8 h-4z" fill="#b8893b"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ───────── Envelope intro ───────── -->
+  <div id="intro" class="intro" role="dialog" aria-label="Open the invitation">
+    <div class="bf" style="--k:6;left:-20px;top:8%" aria-hidden="true"><svg width="90" height="90"><use href="#flower"/></svg></div>
+    <div class="bf" style="--k:8;right:-10px;top:14%" aria-hidden="true"><svg width="80" height="80"><use href="#rose"/></svg></div>
+    <div class="bf" style="--k:5;left:10%;top:30%" aria-hidden="true"><svg width="50" height="50"><use href="#flower"/></svg></div>
+    <div class="stage">
+      <div class="env-shadow" aria-hidden="true"></div>
+      <button id="envelope" class="envelope" aria-label="Tap the envelope to open">
+        <span class="env-glow"></span>
+        <span class="env-back"></span>
+        <span class="env-letter" data-bind="couple"></span>
+        <span class="env-front"></span>
+        <span class="env-flap-wrap"><span class="env-flap"></span></span>
+        <span class="seal"><span class="seal-text" data-bind="monogram"></span></span>
+      </button>
+    </div>
+    <div class="bf f" style="--k:-14;left:-30px;bottom:-20px" aria-hidden="true"><svg width="170" height="170"><use href="#rose"/></svg></div>
+    <div class="bf f" style="--k:-18;right:-34px;bottom:2%" aria-hidden="true"><svg width="150" height="150"><use href="#flower"/></svg></div>
+    <div class="loader">
+      <div class="loader-mark" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <rect pathLength="1" x="16" y="16" width="32" height="32"/>
+          <rect pathLength="1" x="16" y="16" width="32" height="32" transform="rotate(45 32 32)"/>
+          <circle pathLength="1" cx="32" cy="32" r="12"/>
+        </svg>
+      </div>
+      <p class="intro-hint">Tap the envelope to open</p>
+    </div>
+  </div>
+
+  <!-- ───────── Decorations ───────── -->
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="frame-deco" aria-hidden="true">
+    <svg class="corner tl"><use href="#corner"/></svg>
+    <svg class="corner tr"><use href="#corner"/></svg>
+    <svg class="corner bl"><use href="#corner"/></svg>
+    <svg class="corner br"><use href="#corner"/></svg>
+  </div>
+  <div class="lantern-row" aria-hidden="true">
+    <svg class="lantern l1"><use href="#lantern"/></svg>
+    <svg class="lantern l2"><use href="#lantern"/></svg>
+    <svg class="lantern l3"><use href="#lantern"/></svg>
+  </div>
+
+  <main id="main">
+
+    <!-- Invitation -->
+    <section class="section invitation">
+      <svg class="emblem seq" id="seqEmblem" width="96" height="96"><use href="#emblem"/></svg>
+      <p class="kicker seq" id="seqKicker">Together with their families</p>
+      <h1 class="name" id="groomName" data-bind="groom.name"></h1>
+      <p class="parents seq" id="seqGroomParents" data-bind="groom.parents"></p>
+      <p class="amp seq" id="seqAmp">&amp;</p>
+      <h1 class="name" id="brideName" data-bind="bride.name"></h1>
+      <p class="parents seq" id="seqBrideParents" data-bind="bride.parents"></p>
+      <p class="request seq" id="seqRequest">request the pleasure of your company at the celebration of their wedding</p>
+      <div class="scroll-cue seq" id="seqCue" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- Couple portrait -->
+    <section class="section couple">
+      <figure class="portrait reveal">
+        <img id="coupleImg" alt="The couple" />
+      </figure>
+      <p class="couple-caption reveal" data-bind="couple"></p>
+    </section>
+
+    <!-- Save the date scroll -->
+    <section class="section save-date">
+      <h2 class="title reveal">Save the date</h2>
+      <p class="subtitle reveal">Pull the tassel to unroll</p>
+
+      <div class="scroll reveal" id="scroll">
+        <div class="rod rod-top"></div>
+        <div class="paper" id="paper">
+          <div class="paper-inner">
+            <svg class="paper-flower f1"><use href="#flower"/></svg>
+            <svg class="paper-flower f2"><use href="#flower"/></svg>
+            <svg width="54" height="54"><use href="#emblem"/></svg>
+            <p class="day" data-bind="dayName"></p>
+            <p class="date-num" data-bind="dayNum"></p>
+            <p class="month" data-bind="monthYear"></p>
+            <p class="time" data-bind="time"></p>
+            <p class="place" data-bind="venueShort"></p>
+          </div>
+          <div class="burst" id="burst" aria-hidden="true"></div>
+          <div class="cover" id="cover" aria-hidden="true"></div>
+        </div>
+        <div class="roll" id="roll" aria-hidden="true"></div>
+        <button class="tassel" id="tassel" aria-label="Pull the tassel to unroll the scroll">
+          <span class="cord"></span><span class="knot"></span><span class="fringe"></span>
+        </button>
+        <span class="hand" id="hand" aria-hidden="true">👆</span>
+      </div>
+
+      <p class="countdown" id="countdown" aria-live="polite"></p>
+      <a class="btn btn-solid" id="calendarBtn" target="_blank" rel="noopener">Add to calendar</a>
+    </section>
+
+    <!-- Events -->
+    <section class="section events">
+      <h2 class="title reveal">Wedding festivities</h2>
+      <p class="subtitle reveal">Scroll to see each celebration</p>
+      <div class="event-list" id="eventList"></div>
+    </section>
+
+    <!-- Location -->
+    <section class="section location">
+      <h2 class="title reveal">Location</h2>
+      <p class="subtitle reveal">Tap the lantern to open the map</p>
+
+      <div class="map-card reveal" id="mapCard">
+        <svg class="map-art" viewBox="0 0 320 220" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 60 Q80 40 120 80 T240 70 T320 90" class="map-line"/>
+          <path d="M0 170 Q90 140 160 170 T320 150" class="map-line"/>
+          <path d="M60 0 Q70 90 40 220" class="map-line"/>
+          <path d="M210 0 Q190 110 250 220" class="map-line"/>
+          <rect x="90" y="80" width="40" height="28" rx="5" class="map-line"/>
+          <rect x="160" y="148" width="52" height="24" rx="5" class="map-line"/>
+          <circle cx="96" cy="152" r="14" class="map-line"/><circle cx="96" cy="152" r="7" class="map-line"/>
+          <path d="M180 110 q24 -30 48 0" class="map-line"/>
+          <path id="routePath" d="M32 200 Q60 150 110 128 T230 56" class="route"/>
+          <circle cx="32" cy="200" r="6" fill="#24574a"/>
+        </svg>
+        <button class="map-lantern" id="mapLantern" aria-label="Open the map">
+          <svg width="34" height="76"><use href="#lantern"/></svg>
+        </button>
+        <iframe id="mapFrame" class="map-frame" title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <p class="address reveal" data-bind="venue.address"></p>
+      <div class="btn-row reveal">
+        <a class="btn btn-solid" id="directionsBtn" target="_blank" rel="noopener">Get directions</a>
+        <button class="btn btn-outline" id="copyBtn">Copy address</button>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="section closing">
+      <svg class="emblem reveal" width="80" height="80"><use href="#emblem"/></svg>
+      <h2 class="closing-title reveal">We can’t wait to celebrate with you</h2>
+      <p class="signature reveal" data-bind="signature"></p>
+      <div class="closing-lanterns" aria-hidden="true">
+        <svg><use href="#lantern"/></svg><svg><use href="#lantern"/></svg><svg><use href="#lantern"/></svg>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="config.js?v=3"></script>
+  <script src="script.js?v=6"></script>
+</body>
+</html>
